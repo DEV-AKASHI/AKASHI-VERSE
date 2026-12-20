@@ -1,0 +1,20 @@
+<resources>
+    <string name="preview_close">Cerrar vista previa</string>
+    <string name="preview_watch">Ver ahora</string>
+    <string name="preview_details">Más detalles</string>
+    <string name="preview_episodes">Episodios y detalles</string>
+    <string name="preview_loading">Cargando vista previa</string>
+    <string name="preview_error">No se pudo cargar la vista previa</string>
+    <string name="preview_retry">Reintentar</string>
+    <string name="preview_add_list">Mi lista</string>
+    <string name="preview_in_list">En Mi lista</string>
+    <string name="preview_unmute">Activar sonido</string>
+    <string name="preview_mute">Silenciar</string>
+    <string name="preview_pause">Pausar tráiler</string>
+    <string name="preview_trailer">Ver tráiler</string>
+    <string name="preview_trailer_retry">Reintentar tráiler</string>
+    <string name="preview_no_trailer">Tráiler no disponible</string>
+    <string name="preview_trailer_error">El tráiler no pudo cargarse. Puedes reintentarlo o ver el contenido.</string>
+    <string name="preview_cast">Reparto: %1$s</string>
+    <string name="preview_genres">Géneros: %1$s</string>
+</resources>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://scarlxrd-1.github.io/AKASHI-VERSE/sitemap.xml

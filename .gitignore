@@ -4,7 +4,15 @@ node_modules/
 # Directorios de compilación
 dist/
 build/
+.gradle/
 .cache/
+.tools/
+.scrape/
+local.properties
+*.apk
+*.zip
+*.jks
+*.keystore
 
 # Archivos de entorno y secretos
 .env
@@ -14,7 +22,12 @@ build/
 # Configuración de Agentes / Skills (Ignorar todo lo relacionado con IA local)
 .agents/
 .claude/
+.codex/
+.junie/
 .kiro/
+.github/agents/
+.github/hooks/
+.github/skills/
 skills-lock.json
 .gemini/
 .tempmediaStorage/

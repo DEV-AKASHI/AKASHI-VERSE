@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Icono de navegación: Explorar. Brújula con aguja sólida. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M12,3a9,9 0 1,0 0,18a9,9 0 1,0 0,-18Z"
+        android:strokeColor="@color/haven_text_primary"
+        android:strokeWidth="2" />
+    <path
+        android:fillColor="@color/haven_text_primary"
+        android:pathData="M15.5,8.5L13.2,13.2L8.5,15.5L10.8,10.8Z" />
+</vector>

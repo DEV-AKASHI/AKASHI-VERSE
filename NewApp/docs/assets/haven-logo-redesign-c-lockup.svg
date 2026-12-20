@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 256" role="img" aria-labelledby="title">
+  <title id="title">HAVEN redesign C lockup</title>
+  <g id="symbol">
+    <path fill="#000" fill-rule="evenodd" d="M128 20a108 108 0 1 1-76.37 31.63A108 108 0 0 1 128 20zm0 44a64 64 0 1 0 64 64v-64h-40v45l-24-14-24 14V64z M119 103l42 24.25-42 24.25z"/>
+  </g>
+  <text x="300" y="164" fill="#000" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-size="112" font-weight="700" letter-spacing="10">HAVEN</text>
+</svg>

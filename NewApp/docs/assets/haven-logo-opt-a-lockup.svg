@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 256" role="img" aria-labelledby="title">
+  <title id="title">HAVEN Opción A lockup</title>
+  <g id="symbol" transform="translate(0 0)">
+    <path fill="#000000" fill-rule="evenodd" d="M48 24H84V76H172V24H224V216L208 232H172V180H84V232H32V40Z M110 98L161.96 128L110 158Z"/>
+  </g>
+  <text x="292" y="168" fill="#000000" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-size="112" font-weight="700" letter-spacing="12">HAVEN</text>
+</svg>

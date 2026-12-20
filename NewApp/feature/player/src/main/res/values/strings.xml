@@ -1,0 +1,9 @@
+<resources>
+    <string name="player_time_range">%1$s / %2$s</string>
+    <string name="player_time_remaining">Quedan %1$d min</string>
+    <string name="player_time_last_minute">Queda menos de 1 min</string>
+    <string name="player_time_unknown">--:--</string>
+    <string name="player_seek_seconds">%1$s s</string>
+    <string name="player_seek_destination">Ir a %1$s</string>
+    <string name="player_live">EN VIVO</string>
+</resources>

@@ -1,0 +1,5 @@
+<resources>
+    <string name="haven_season_change">%1$s · Cambiar temporada</string>
+    <string name="haven_season_expanded">Lista de temporadas abierta</string>
+    <string name="haven_season_available">%1$d temporadas disponibles</string>
+</resources>

@@ -1,0 +1,13 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Local API access remains debug-only. -->
+    <application android:usesCleartextTraffic="true">
+        <activity android:name="com.akashiverse.mobile.IdentityPreviewActivity" android:exported="true" android:permission="android.permission.DUMP" />
+        <activity android:name="com.akashiverse.mobile.IdentityIntegrationActivity" android:exported="true" android:permission="android.permission.DUMP" />
+        <activity android:name="com.akashiverse.mobile.PremiumQaActivity" android:exported="true" android:permission="android.permission.DUMP" />
+        <activity android:name="com.akashiverse.mobile.ExperiencePreviewActivity" android:exported="true" android:permission="android.permission.DUMP" />
+        <activity android:name="com.akashiverse.mobile.AudioSwitchPreviewActivity" android:exported="true" />
+        <activity android:name="com.akashiverse.mobile.PostPlaybackPreviewActivity" android:exported="true" />
+        <activity android:name="com.akashiverse.mobile.EpisodeContinuityPreviewActivity" android:exported="true" />
+        <activity android:name="com.akashiverse.mobile.VisualPolishPreviewActivity" android:exported="true" />
+    </application>
+</manifest>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">HAVEN</string>
+    <string name="app_slogan">YOUR WORLD OF ENTERTAINMENT</string>
+
+    <string name="nav_home">Inicio</string>
+    <string name="nav_movies">Películas</string>
+    <string name="nav_series">Series</string>
+    <string name="nav_anime">Anime</string>
+    <string name="nav_uhd_4k">4K UHD</string>
+    <string name="nav_search">Buscar</string>
+    <string name="nav_live">TV en vivo</string>
+    <string name="nav_sports">Deportes</string>
+    <string name="nav_library">Mi lista</string>
+    <string name="nav_settings">Ajustes</string>
+    <string name="nav_explore">Explorar</string>
+</resources>

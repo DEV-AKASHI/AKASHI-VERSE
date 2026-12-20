@@ -1,0 +1,15 @@
+# El .gitignore raíz ignora *.md; la documentación de NewApp debe versionarse.
+!**/*.md
+
+.gradle/
+build/
+local.properties
+.env
+.env.*
+!.env.example
+.idea/
+*.iml
+.kotlin/
+captures/
+.externalNativeBuild/
+.cxx/

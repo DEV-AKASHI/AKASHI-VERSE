@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Isotipo HAVEN "Forward Slice" a 108 x 108 dp sobre viewport 256 x 256, sin fondo:
+    hereda la superficie donde se dibuja (cabecera móvil, riel TV e icono adaptativo).
+    Pilares en @color/haven_text_primary y puente Play en @color/haven_accent_bright.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="256"
+    android:viewportHeight="256">
+
+    <path
+        android:fillColor="@color/haven_text_primary"
+        android:pathData="M32,54L84,24V202L32,232ZM172,54L224,24V202L172,232Z" />
+    <path
+        android:fillColor="@color/haven_accent_bright"
+        android:pathData="M100,92L162.35,128L100,164Z" />
+</vector>

@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HAVEN — App nativa de cine, anime y TV para Android y TV</title>
+  <meta name="description" content="Descarga HAVEN para Android móvil y Android TV. Streaming 100 % nativo con Media3, sin WebViews ni anuncios, interfaz Liquid Glass ligera y actualizaciones vía GitHub.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#080C14">
+  <meta name="color-scheme" content="dark">
+
+  <link rel="canonical" href="https://scarlxrd-1.github.io/AKASHI-VERSE/">
+  <link rel="icon" type="image/svg+xml" href="./assets/brand/haven-favicon.svg">
+  <link rel="apple-touch-icon" href="./assets/brand/haven-icon-512.png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:site_name" content="HAVEN">
+  <meta property="og:title" content="HAVEN — Tu mundo de entretenimiento, 100 % nativo">
+  <meta property="og:description" content="Películas, series, anime, TV en vivo y deportes directamente en Media3/ExoPlayer. Diseñada en Kotlin para Android móvil y Android TV sin anuncios ni WebViews.">
+  <meta property="og:url" content="https://scarlxrd-1.github.io/AKASHI-VERSE/">
+  <meta property="og:image" content="https://scarlxrd-1.github.io/AKASHI-VERSE/assets/screens/home-tv.png">
+  <meta property="og:image:alt" content="Interfaz de HAVEN en Android TV con diseño Bento y foco cian">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="HAVEN — App nativa para Android móvil y Android TV">
+  <meta name="twitter:description" content="Reproducción nativa en Media3 sin WebViews, diseño Liquid Glass ligero (< 50 MB) y actualizaciones directas verificadas con SHA-256.">
+  <meta name="twitter:image" content="https://scarlxrd-1.github.io/AKASHI-VERSE/assets/screens/home-tv.png">
+
+  <link rel="preload" href="./assets/fonts/atkinson-hyperlegible-regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="./assets/fonts/atkinson-hyperlegible-bold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="./styles.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "HAVEN",
+    "alternateName": "HAVEN — Your World of Entertainment",
+    "applicationCategory": "EntertainmentApplication",
+    "operatingSystem": "Android 8.0+, Android TV 8.0+",
+    "inLanguage": "es",
+    "description": "Aplicación nativa de entretenimiento en Kotlin y Jetpack Compose para Android móvil y Android TV con reproducción directa en Media3/ExoPlayer, TV en vivo, deportes y actualizaciones verificadas desde GitHub Releases.",
+    "url": "https://scarlxrd-1.github.io/AKASHI-VERSE/",
+    "downloadUrl": "https://github.com/SCARLXRD-1/AKASHI-VERSE/releases",
+    "image": "https://scarlxrd-1.github.io/AKASHI-VERSE/assets/screens/home-tv.png",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "¿Por qué HAVEN se descarga como APK desde GitHub y no desde Google Play?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Distribuir HAVEN mediante GitHub Releases permite publicar actualizaciones transparentes, verificables con suma criptográfica SHA-256 y libres de intermediarios, tanto para Android móvil como para Android TV."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Se pierden mis favoritos o historial cuando actualizo HAVEN?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Las actualizaciones internas desde Ajustes conservan tu historial, perfiles locales, Mi lista y preferencias siempre que el paquete esté firmado con la misma clave de lanzamiento."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Funciona en televisores o TV Box con poca memoria RAM?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sí. HAVEN está optimizada para hardware limitado como Xiaomi MiTV con Android TV 11 y 1.5 a 2 GB de RAM, evitando desenfoques en tiempo real y manteniendo ambos APK por debajo de 50 MB."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+
+  <div class="ambient-canvas" aria-hidden="true"></div>
+
+  <header class="site-header" id="inicio">
+    <div class="container header-shell">
+      <a class="brand" href="#inicio" aria-label="HAVEN, volver al inicio">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 256 256" width="28" height="28" focusable="false">
+            <path fill="#F8FAFC" d="M32 54L84 24V202L32 232Z M172 54L224 24V202L172 232Z"/>
+            <path fill="#00E5FF" d="M100 92L162.35 128L100 164Z"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">HAVEN</span>
+          <span class="brand-tagline">Your World of Entertainment</span>
+        </span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Navegación principal">
+        <ul class="nav-list">
+          <li><a href="#interfaz">Interfaz</a></li>
+          <li><a href="#experiencia">Arquitectura</a></li>
+          <li><a href="#descargas">Descargas</a></li>
+          <li><a href="#instalacion">Instalación</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-primary btn-compact" href="#descargas">Descargar APK</a>
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+          aria-label="Abrir menú de navegación"
+        >
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <nav aria-label="Navegación móvil">
+        <ul class="drawer-list">
+          <li><a href="#interfaz">Interfaz real</a></li>
+          <li><a href="#experiencia">Arquitectura nativa</a></li>
+          <li><a href="#descargas">Descargar para Android y TV</a></li>
+          <li><a href="#instalacion">Guía de instalación</a></li>
+          <li><a href="https://github.com/SCARLXRD-1/AKASHI-VERSE" target="_blank" rel="noopener noreferrer">Repositorio en GitHub</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="hero section">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1>Tu mundo de entretenimiento, 100&nbsp;% nativo.</h1>
+          <p class="hero-lead">
+            Películas, series, anime, TV en vivo y deportes en una sola aplicación construida en Kotlin y Jetpack Compose. Sin WebViews, sin ventanas emergentes y con el mismo rigor visual en tu teléfono y en tu Android TV.
+          </p>
+
+          <div class="hero-cta-row">
+            <a class="btn btn-primary" href="#descargas">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3v12"/>
+                <path d="m7 10 5 5 5-5"/>
+                <path d="M5 21h14"/>
+              </svg>
+              <span>Descargar para Android</span>
+            </a>
+            <a class="btn btn-glass" href="#interfaz">Explorar pantallas</a>
+          </div>
+
+          <dl class="hero-facts" aria-label="Especificaciones clave de HAVEN">
+            <div>
+              <dt>Reproductor</dt>
+              <dd>Media3 nativo</dd>
+            </div>
+            <div>
+              <dt>Plataformas</dt>
+              <dd>Android y TV</dd>
+            </div>
+            <div>
+              <dt>Peso APK</dt>
+              <dd class="tabular">&lt; 30 MB</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hero-stage" aria-label="Capturas reales de HAVEN en móvil y Android TV">
+          <figure class="device-tv-preview">
+            <img
+              src="./assets/screens/home-tv.png"
+              alt="Pantalla de inicio de HAVEN en Android TV con matriz Bento 2:1, módulos separados de series y anime y borde de foco cian"
+              width="1280"
+              height="720"
+              fetchpriority="high"
+            >
+            <figcaption>Android TV · Foco D-Pad cian</figcaption>
+          </figure>
+
+          <figure class="device-phone-preview">
+            <div class="phone-bezel">
+              <img
+                src="./assets/screens/home-mobile.png"
+                alt="Pantalla de inicio de HAVEN en Android móvil con barra flotante de cristal, portada destacada, capítulos nuevos y barra inferior"
+                width="1080"
+                height="2400"
+                fetchpriority="high"
+              >
+            </div>
+            <figcaption>Android Móvil · Inicio Bento</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section showcase-section" id="interfaz" aria-labelledby="titulo-interfaz">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="titulo-interfaz">Cada pantalla diseñada para responder al instante</h2>
+          <p class="section-intro">
+            Capturas directas de la aplicación nativa en ejecución. El cristal líquido estático conserva profundidad y legibilidad sin sacrificar fluidez en dispositivos con recursos ajustados.
+          </p>
+        </div>
+
+        <div class="screen-tabs" role="tablist" aria-label="Pantallas de HAVEN">
+          <button type="button" role="tab" id="tab-home-mobile" aria-selected="true" aria-controls="panel-showcase" data-screen="home-mobile" class="screen-tab is-active">Inicio móvil</button>
+          <button type="button" role="tab" id="tab-home-tv" aria-selected="false" aria-controls="panel-showcase" data-screen="home-tv" class="screen-tab" tabindex="-1">Android TV</button>
+          <button type="button" role="tab" id="tab-search" aria-selected="false" aria-controls="panel-showcase" data-screen="search" class="screen-tab" tabindex="-1">Buscador predictivo</button>
+          <button type="button" role="tab" id="tab-preview" aria-selected="false" aria-controls="panel-showcase" data-screen="preview" class="screen-tab" tabindex="-1">Vista previa</button>
+          <button type="button" role="tab" id="tab-settings" aria-selected="false" aria-controls="panel-showcase" data-screen="settings" class="screen-tab" tabindex="-1">Ajustes Bento</button>
+          <button type="button" role="tab" id="tab-player" aria-selected="false" aria-controls="panel-showcase" data-screen="player" class="screen-tab" tabindex="-1">Reproductor</button>
+        </div>
+
+        <div class="showcase-panel glass-panel" id="panel-showcase" role="tabpanel" aria-labelledby="tab-home-mobile">
+          <div class="showcase-media-wrap is-portrait" id="showcase-media-wrap">
+            <img
+              id="showcase-image"
+              src="./assets/screens/home-mobile.png"
+              alt="Inicio móvil de HAVEN con portada destacada, módulos de nuevos capítulos de series y anime, filtros de cristal y barra inferior flotante"
+              width="1080"
+              height="2400"
+              loading="lazy"
+            >
+          </div>
+
+          <div class="showcase-details">
+            <h3 id="showcase-title">Inicio móvil con módulos Bento y acceso directo a estrenos</h3>
+            <p id="showcase-description">
+              Portada destacada con contraste controlado, módulos separados para nuevos capítulos de series y anime, filtros rápidos en cápsula y barra inferior flotante con cinco destinos esenciales.
+            </p>
+
+            <ul class="showcase-points" id="showcase-points">
+              <li>Continuar viendo siempre prioritario para retomar en el minuto exacto.</li>
+              <li>Un toque en cualquier capítulo nuevo abre directamente ese episodio.</li>
+              <li>Tipografía Atkinson Hyperlegible legible incluso con escala de texto al 130&nbsp;%.</li>
+            </ul>
+
+            <div class="showcase-meta" id="showcase-meta">
+              <span>Formato: Móvil vertical</span>
+              <span>Material: Liquid Glass estático</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section architecture-section" id="experiencia" aria-labelledby="titulo-arquitectura">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="titulo-arquitectura">Arquitectura pensada para durar en móvil y televisor</h2>
+          <p class="section-intro">
+            Construida desde cero como aplicación Android completamente nativa: control real del reproductor, bajo consumo de memoria y cero capas innecesarias.
+          </p>
+        </div>
+
+        <div class="bento-layout">
+          <article class="bento-tile bento-tv glass-panel">
+            <div class="bento-tv-copy">
+              <h3>Android TV pensado para el control remoto</h3>
+              <p>
+                Riel lateral colapsable de iconos, matriz 2:1 en Inicio y foco instantáneo en cian brillante sin animaciones pesadas. Probada para mantenerse ágil en televisores con 1.5 a 2&nbsp;GB de RAM.
+              </p>
+            </div>
+            <div class="bento-tv-media">
+              <img
+                src="./assets/screens/home-tv.png"
+                alt="Vista de Android TV mostrando foco D-Pad en la tarjeta de nuevos capítulos de anime"
+                width="1280"
+                height="720"
+                loading="lazy"
+              >
+            </div>
+          </article>
+
+          <article class="bento-tile bento-player glass-panel">
+            <h3>Reproducción nativa en Media3 sin ventanas emergentes</h3>
+            <p>
+              Cada enlace se resuelve al stream directo (.m3u8 o MP4) antes de entrar a ExoPlayer. Cambia idioma, subtítulos, velocidad o resolución compatible sin perder tu posición ni pasar por anuncios intrusivos.
+            </p>
+            <ul class="compact-spec-list">
+              <li>Continuidad de episodio con aviso a 85&nbsp;s del final</li>
+              <li>Cambio de audio y calidad conservando minuto y pausa</li>
+              <li>Temporizador de apagado y diagnóstico limpio sin URLs</li>
+            </ul>
+          </article>
+
+          <article class="bento-tile bento-lightweight glass-panel">
+            <h3>Cristal líquido ligero, bajo los 50&nbsp;MB</h3>
+            <p>
+              Profundidad, reflejos estáticos y biseles direccionales logrados con degradados GPU ligeros — sin desenfoque en tiempo real ni librerías nativas infladas. Ambos APK rondan los 27&nbsp;MB.
+            </p>
+            <div class="weight-meter" aria-label="Peso aproximado de los paquetes respecto al límite de 50 MB">
+              <div class="weight-row">
+                <span>HAVEN Móvil</span>
+                <span class="tabular">~26.8 MB</span>
+              </div>
+              <div class="weight-bar" aria-hidden="true"><span style="width: 53.6%"></span></div>
+              <div class="weight-row">
+                <span>HAVEN Android TV</span>
+                <span class="tabular">~26.9 MB</span>
+              </div>
+              <div class="weight-bar" aria-hidden="true"><span style="width: 53.8%"></span></div>
+            </div>
+          </article>
+
+          <div class="bento-tile bento-pillars glass-panel">
+            <h3>Detalles que se notan todos los días</h3>
+            <ul class="pillar-list">
+              <li>
+                <span class="pillar-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                    <circle cx="9" cy="7" r="4"/>
+                    <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                  </svg>
+                </span>
+                <div>
+                  <h4>Perfiles locales independientes</h4>
+                  <p>Hasta cinco perfiles en el mismo dispositivo con progreso, episodios vistos y Mi lista separados.</p>
+                </div>
+              </li>
+              <li>
+                <span class="pillar-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="7" width="20" height="14" rx="2"/>
+                    <polyline points="17 2 12 7 7 2"/>
+                  </svg>
+                </span>
+                <div>
+                  <h4>TV en vivo y deportes verificados</h4>
+                  <p>Parrilla unificada con sonda previa de señales para priorizar canales HTTPS activos y reducir cortes.</p>
+                </div>
+              </li>
+              <li>
+                <span class="pillar-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                    <path d="m9 12 2 2 4-4"/>
+                  </svg>
+                </span>
+                <div>
+                  <h4>Actualizaciones internas verificadas</h4>
+                  <p>Descarga nuevas versiones desde Ajustes directo de GitHub Releases con comprobación SHA-256 automática.</p>
+                </div>
+              </li>
+              <li>
+                <span class="pillar-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"/>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                  </svg>
+                </span>
+                <div>
+                  <h4>Búsqueda predictiva en vivo</h4>
+                  <p>Coincidencias y sugerencias conforme escribes, junto con filtros por tipo, género y año.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section downloads-section" id="descargas" aria-labelledby="titulo-descargas">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="titulo-descargas">Descarga oficial desde GitHub Releases</h2>
+          <p class="section-intro">
+            Elige el paquete exacto para tu dispositivo. Cuando haya un lanzamiento publicado en GitHub, los enlaces se conectan automáticamente al archivo APK verificado y a su tabla <code>SHA256SUMS.txt</code>.
+          </p>
+        </div>
+
+        <div class="release-status-bar glass-control" id="release-status" aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="release-status-text">Consultando la última versión publicada en GitHub Releases…</span>
+        </div>
+
+        <div class="download-grid">
+          <article class="download-card glass-panel">
+            <div class="download-card-head">
+              <span class="platform-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="6" y="2" width="12" height="20" rx="2.5"/>
+                  <line x1="12" y1="18" x2="12.01" y2="18"/>
+                </svg>
+              </span>
+              <div>
+                <h3>HAVEN para Android Móvil</h3>
+                <p class="package-id">com.akashidevhaven.mobile</p>
+              </div>
+            </div>
+
+            <p class="download-summary">
+              Teléfonos y tablets Android 8.0 o superior. Navegación táctil inferior, modo vertical y horizontal, vista previa flotante y descarga de actualizaciones desde Ajustes.
+            </p>
+
+            <dl class="download-meta">
+              <div>
+                <dt>Versión</dt>
+                <dd id="mobile-version" class="tabular">GitHub Releases</dd>
+              </div>
+              <div>
+                <dt>Tamaño</dt>
+                <dd id="mobile-size" class="tabular">&lt; 30 MB</dd>
+              </div>
+              <div>
+                <dt>Requisitos</dt>
+                <dd>Android 8.0+ (API 26+)</dd>
+              </div>
+            </dl>
+
+            <div class="download-actions">
+              <a
+                class="btn btn-primary"
+                id="btn-download-mobile"
+                href="https://github.com/SCARLXRD-1/AKASHI-VERSE/releases"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Descargar APK Móvil
+              </a>
+              <a
+                class="btn btn-ghost"
+                id="btn-checksums-mobile"
+                href="https://github.com/SCARLXRD-1/AKASHI-VERSE/releases"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Ver SHA-256
+              </a>
+            </div>
+          </article>
+
+          <article class="download-card glass-panel">
+            <div class="download-card-head">
+              <span class="platform-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="4" width="20" height="14" rx="2"/>
+                  <line x1="8" y1="21" x2="16" y2="21"/>
+                  <line x1="12" y1="18" x2="12" y2="21"/>
+                </svg>
+              </span>
+              <div>
+                <h3>HAVEN para Android TV</h3>
+                <p class="package-id">com.akashidevhaven.tv</p>
+              </div>
+            </div>
+
+            <p class="download-summary">
+              Televisores Android TV, Google TV y TV Box (API 26+). Interfaz 10-foot con riel lateral, foco D-Pad cian de alto contraste y rendimiento optimizado para 1.5–2&nbsp;GB de RAM.
+            </p>
+
+            <dl class="download-meta">
+              <div>
+                <dt>Versión</dt>
+                <dd id="tv-version" class="tabular">GitHub Releases</dd>
+              </div>
+              <div>
+                <dt>Tamaño</dt>
+                <dd id="tv-size" class="tabular">&lt; 30 MB</dd>
+              </div>
+              <div>
+                <dt>Requisitos</dt>
+                <dd>Android TV 8.0+ (API 26+)</dd>
+              </div>
+            </dl>
+
+            <div class="download-actions">
+              <a
+                class="btn btn-primary"
+                id="btn-download-tv"
+                href="https://github.com/SCARLXRD-1/AKASHI-VERSE/releases"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Descargar APK TV
+              </a>
+              <a
+                class="btn btn-ghost"
+                id="btn-checksums-tv"
+                href="https://github.com/SCARLXRD-1/AKASHI-VERSE/releases"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Ver SHA-256
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section install-section" id="instalacion" aria-labelledby="titulo-instalacion">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="titulo-instalacion">Instalación limpia en tres pasos</h2>
+          <p class="section-intro">
+            Solo necesitas instalar el APK la primera vez. A partir de ahí, HAVEN detecta y verifica cada versión nueva desde Ajustes.
+          </p>
+        </div>
+
+        <ol class="steps-grid">
+          <li class="step-item glass-panel">
+            <span class="step-index tabular" aria-hidden="true">1</span>
+            <h3>Descarga el paquete correcto</h3>
+            <p>Elige <strong>Móvil</strong> para teléfono/tablet o <strong>Android TV</strong> para tu televisor. Cada paquete está adaptado a su forma de navegación.</p>
+          </li>
+          <li class="step-item glass-panel">
+            <span class="step-index tabular" aria-hidden="true">2</span>
+            <h3>Autoriza la instalación</h3>
+            <p>Abre el archivo APK y concede el permiso de <em>Instalar aplicaciones desconocidas</em> al navegador o gestor de archivos cuando Android lo solicite.</p>
+          </li>
+          <li class="step-item glass-panel">
+            <span class="step-index tabular" aria-hidden="true">3</span>
+            <h3>Actualiza desde dentro de HAVEN</h3>
+            <p>En <strong>Ajustes → Actualizaciones</strong> podrás comprobar, descargar, verificar el hash SHA-256 e instalar nuevas versiones conservando tus datos.</p>
+          </li>
+        </ol>
+
+        <div class="faq-block" aria-labelledby="titulo-faq">
+          <h3 id="titulo-faq">Preguntas frecuentes</h3>
+
+          <details class="faq-item">
+            <summary>¿Por qué se instala mediante APK desde GitHub?</summary>
+            <p>
+              GitHub Releases ofrece publicación transparente, historial de cambios visible y verificación de integridad mediante <code>SHA256SUMS.txt</code> en cada versión sin depender de tiendas externas.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿Conservo mi historial, perfiles y Mi lista al actualizar?</summary>
+            <p>
+              Sí. Mientras actualices con versiones oficiales firmadas con el mismo certificado de lanzamiento, Android actualiza sobre la instalación existente preservando toda tu biblioteca local.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿Funciona en televisores o TV Box con poca memoria RAM?</summary>
+            <p>
+              Sí. HAVEN está optimizada para hardware limitado como Xiaomi MiTV y Android TV Box de 1.5 a 2&nbsp;GB de RAM, sin desenfoques en tiempo real y con ambos paquetes por debajo de 50&nbsp;MB.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#inicio">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 256 256" width="24" height="24" focusable="false">
+              <path fill="#F8FAFC" d="M32 54L84 24V202L32 232Z M172 54L224 24V202L172 232Z"/>
+              <path fill="#00E5FF" d="M100 92L162.35 128L100 164Z"/>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">HAVEN</span>
+            <span class="brand-tagline">Your World of Entertainment</span>
+          </span>
+        </a>
+        <p class="footer-note">
+          Aplicación nativa en Kotlin y Jetpack Compose para Android móvil y Android TV.
+        </p>
+      </div>
+
+      <nav class="footer-links" aria-label="Enlaces del pie de página">
+        <a href="#interfaz">Interfaz</a>
+        <a href="#experiencia">Arquitectura</a>
+        <a href="#descargas">Descargas</a>
+        <a href="#instalacion">Instalación</a>
+        <a href="https://github.com/SCARLXRD-1/AKASHI-VERSE" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/SCARLXRD-1/AKASHI-VERSE/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

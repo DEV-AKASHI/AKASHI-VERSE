@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Capa frontal del icono adaptativo de TV. En el lanzador de televisión manda
+    el banner (tv_banner.xml); este icono se usa en Ajustes y en la tienda.
+-->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:drawable="@drawable/ic_haven_logo"
+    android:inset="25dp" />
